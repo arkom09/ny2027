@@ -21,7 +21,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: clamp(6px, 1.5vw, 18px);
       position: relative;
     }
 
@@ -39,20 +39,22 @@
       opacity: 0;
     }
 
-    /* MAIN DASHBOARD */
+    /* MAIN DASHBOARD - AUTO-FITTING */
     .container {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 1fr 290px;
-      grid-template-rows: auto auto auto;
-      gap: 16px 24px;
+      grid-template-columns: minmax(0, 1fr) clamp(160px, 24vw, 280px);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: clamp(8px, 1.4vh, 16px) clamp(12px, 2vw, 24px);
       width: 100%;
-      max-width: 1120px;
-      background: rgba(6, 20, 44, 0.76);
+      height: 100%;
+      max-width: 1160px;
+      max-height: 700px;
+      background: rgba(6, 20, 44, 0.78);
       border: 1px solid rgba(135, 190, 255, 0.28);
-      border-radius: 20px;
-      padding: 24px 28px;
+      border-radius: clamp(12px, 2vw, 20px);
+      padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.2vw, 26px);
       backdrop-filter: blur(8px);
       box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
     }
@@ -63,8 +65,8 @@
       grid-row: 1 / 2;
       position: relative;
       background: rgba(10, 30, 62, 0.65);
-      border-radius: 16px;
-      padding: 18px 24px 22px;
+      border-radius: 14px;
+      padding: clamp(8px, 1.4vh, 16px) clamp(12px, 2vw, 22px) clamp(12px, 1.8vh, 20px);
       text-align: center;
       border: 1.5px solid rgba(255, 209, 102, 0.35);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -76,11 +78,11 @@
     }
 
     .label {
-      font-size: 0.85rem;
+      font-size: clamp(0.65rem, 1.3vh, 0.85rem);
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #ffd166;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-weight: 700;
     }
 
@@ -89,10 +91,11 @@
     }
 
     #countdown {
-      font-size: 3.1rem;
+      font-size: clamp(1.5rem, 5.2vh, 3rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 2px;
+      line-height: 1.1;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
 
@@ -107,15 +110,15 @@
       display: none;
       position: absolute;
       left: 50%;
-      bottom: -14px;
+      bottom: -12px;
       transform: translateX(-50%);
       background: #0d2244;
       border: 1px solid rgba(135, 190, 255, 0.5);
       color: #e6f0ff;
-      font-size: 0.82rem;
+      font-size: clamp(0.68rem, 1.2vh, 0.82rem);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 99px;
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
@@ -137,26 +140,27 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
-      padding: 10px 4px;
+      gap: clamp(8px, 1.8vh, 14px);
+      padding: 4px;
+      min-height: 0;
     }
 
     .loc-line {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 1.45rem;
+      gap: 8px;
+      font-size: clamp(0.95rem, 2.8vh, 1.45rem);
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .tag-pill {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: clamp(0.68rem, 1.4vh, 0.85rem);
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -180,24 +184,26 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 10px;
+      padding: 4px;
       text-align: center;
+      min-height: 0;
     }
 
     #analog-clock {
-      width: 210px;
-      height: 210px;
-      margin-bottom: 10px;
+      width: clamp(96px, 24vh, 205px);
+      height: clamp(96px, 24vh, 205px);
+      margin-bottom: 6px;
       filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.32));
     }
 
     #clock-meta {
-      font-size: 0.88rem;
+      font-size: clamp(0.65rem, 1.3vh, 0.86rem);
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #dbeafe;
       text-transform: uppercase;
       font-variant-numeric: tabular-nums;
+      line-height: 1.25;
     }
 
     /* BOTTOM: Max 3 Flag Cards with City Badge */
@@ -206,50 +212,62 @@
       grid-row: 3 / 4;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      padding-top: 8px;
+      gap: clamp(8px, 1.5vw, 18px);
+      padding-top: 4px;
+      min-height: 0;
     }
 
     .flag-card {
       position: relative;
       background: rgba(12, 34, 70, 0.82);
       border: 1.5px solid rgba(135, 190, 255, 0.38);
-      border-radius: 14px;
-      padding: 16px 14px 12px;
+      border-radius: 12px;
+      padding: clamp(10px, 1.6vh, 15px) 10px clamp(6px, 1.1vh, 10px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: clamp(4px, 0.9vh, 8px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      min-height: 0;
     }
 
     .city-badge {
       position: absolute;
-      top: -11px;
-      right: 12px;
-      padding: 3px 10px;
+      top: -10px;
+      right: 10px;
+      padding: 2px 8px;
       border-radius: 99px;
-      font-size: 0.78rem;
+      font-size: clamp(0.62rem, 1.1vh, 0.76rem);
       font-weight: 800;
       color: #06142c;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .flag-card img {
-      width: 112px;
-      height: 70px;
+      width: clamp(56px, 11vw, 112px);
+      height: clamp(36px, 7.5vh, 68px);
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 5px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
 
     .flag-country {
-      font-size: 1rem;
+      font-size: clamp(0.72rem, 1.5vh, 0.98rem);
       font-weight: 700;
       color: #f1f5f9;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    /* FINAL MINUTE TAKEOVER (30s before midnight mockup) */
+    /* FINAL MINUTE TAKEOVER */
     body.final-minute-mode .container {
       display: none;
     }
@@ -263,7 +281,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     body.final-minute-mode #final-countdown-overlay {
@@ -277,12 +295,12 @@
       background: rgba(14, 34, 68, 0.85);
       border: 1px solid rgba(135, 190, 255, 0.35);
       border-radius: 99px;
-      padding: 7px 18px;
-      font-size: 0.9rem;
+      padding: 6px 16px;
+      font-size: clamp(0.72rem, 1.5vh, 0.9rem);
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 34px;
+      margin-bottom: clamp(12px, 3vh, 32px);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -297,17 +315,17 @@
     }
 
     #final-sub {
-      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.1rem, 3.2vh, 2.4rem);
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #ffd166;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-shadow: 0 2px 18px rgba(255, 209, 102, 0.35);
     }
 
     #final-number {
-      font-size: clamp(8rem, 30vw, 23rem);
+      font-size: clamp(5rem, 34vh, 22rem);
       line-height: 0.92;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
@@ -319,8 +337,8 @@
     }
 
     #final-city {
-      margin-top: 22px;
-      font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+      margin-top: clamp(10px, 2.5vh, 22px);
+      font-size: clamp(1rem, 2.8vh, 2.1rem);
       color: #ffffff;
       font-weight: 800;
       letter-spacing: 1.5px;
@@ -330,14 +348,15 @@
 
     #final-footer {
       position: fixed;
-      bottom: 26px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.85rem;
+      font-size: clamp(0.68rem, 1.3vh, 0.85rem);
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: rgba(215, 230, 255, 0.62);
+      white-space: nowrap;
     }
 
     @keyframes tickPop {
@@ -362,7 +381,7 @@
     <div id="final-footer">Final Minute Takeover</div>
   </div>
 
-  <!-- Normal + 20s Celebration Dashboard -->
+  <!-- Normal + Celebration Dashboard -->
   <div class="container" id="app">
     <div class="countdown-box">
       <div class="label" id="countdown-label">Countdown to 2027</div>
