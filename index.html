@@ -354,9 +354,9 @@
     <div class="live-pill">
       <span style="color:#ff4d4f;">LIVE</span>
       <span class="live-dot">•</span>
-      <span style="color:#e2e8f0;">New Year 2027 Tracker</span>
+      <span style="color:#e2e8f0;">New Year 2028 Tracker</span>
     </div>
-    <div id="final-sub">2027 Countdown</div>
+    <div id="final-sub">2028 Countdown</div>
     <div id="final-number">60</div>
     <div id="final-city">---</div>
     <div id="final-footer">Final Minute Takeover</div>
@@ -365,7 +365,7 @@
   <!-- Normal + 20s Celebration Dashboard -->
   <div class="container" id="app">
     <div class="countdown-box">
-      <div class="label" id="countdown-label">Countdown to 2027</div>
+      <div class="label" id="countdown-label">Countdown to 2028</div>
       <div id="countdown">00:00:00</div>
       <div id="elapsed-pill">00:00:00 elapsed</div>
     </div>
@@ -495,7 +495,7 @@
       document.getElementById("current-places").textContent = zone.places.slice(0, 3).join(", ");
       document.getElementById("next-places").textContent = nextZone
         ? nextZone.places.slice(0, 3).join(", ")
-        : "All time zones in 2027!";
+        : "All time zones in 2028!";
 
       document.getElementById("final-city").textContent = `${zone.clockCity.toUpperCase()} (UTC${zone.offset})`;
 
@@ -565,8 +565,8 @@
       if (idx === -1) {
         idx = ZONES.length - 1;
         body.classList.remove("final-minute-mode");
-        countdownEl.textContent = "HAPPY NEW YEAR! • 2027";
-        elapsedPill.textContent = "All time zones in 2027";
+        countdownEl.textContent = "HAPPY NEW YEAR! • 2028";
+        elapsedPill.textContent = "All time zones in 2028";
         app.classList.add("happy-ny");
         isCelebrating = true;
       } else {
@@ -587,7 +587,7 @@
           }
         } else if (diff <= 0) {
           body.classList.remove("final-minute-mode");
-          countdownEl.textContent = "HAPPY NEW YEAR! • 2027";
+          countdownEl.textContent = "HAPPY NEW YEAR! • 2028";
           const elapsedSec = Math.min(59, Math.floor(Math.abs(diff) / 1000));
           elapsedPill.textContent = `00:00:${pad(elapsedSec)} elapsed`;
           app.classList.add("happy-ny");
@@ -597,7 +597,7 @@
           lastFinalSec = -1;
           app.classList.remove("happy-ny");
           isCelebrating = false;
-          countdownLabel.textContent = "Countdown to 2027";
+          countdownLabel.textContent = "Countdown to 2028";
           const totalSec = Math.floor(diff / 1000);
           const days = Math.floor(totalSec / 86400);
           const hrs = Math.floor((totalSec % 86400) / 3600);
